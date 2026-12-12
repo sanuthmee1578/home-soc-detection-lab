@@ -54,10 +54,21 @@ curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && sudo bash ./wazuh-i
 
 Screenshots: `screenshots/04-wazuh-install-complete.png` (credentials redacted), `screenshots/05-wazuh-dashboard.png`
 
-## Next: Stage 4, Suricata and the first scenario
+## Stage 4: Suricata IDS and the first scenario (21 Nov 2026)
 
-Planned steps:
-1. Install Suricata, set `HOME_NET` to the host-only network and the capture interface to `ens33`, update rules, and enable the service.
-2. Configure the Wazuh manager to read `/var/log/suricata/eve.json`.
-3. From Kali, run an Nmap scan against the server and confirm the alert appears in Wazuh under `rule.groups:suricata`.
-4. Write the first incident report in `scenarios/01-nmap-scan/`.
+**Version:** Suricata 8.0.3, on the same server as Wazuh, sniffing the host-only interface `ens33`.
+
+**Steps**
+1. Installed Suricata with `apt`, backed up `/etc/suricata/suricata.yaml`, and set the capture interface to `ens33`. `HOME_NET` already covered 192.168.153.0/24.
+2. Ran `suricata-update` (53,576 rules loaded), tested the config with `suricata -T`, and restarted the service.
+3. Added a `<localfile>` entry (`log_format` json) to the Wazuh manager so it reads `/var/log/suricata/eve.json`, then restarted `wazuh-manager`.
+4. Ran an Nmap scan from Kali and checked for alerts.
+
+**Problems and fixes**
+- **Suricata crashed on start.** The default config used `eth0`, which does not exist on this VM. The log said `eth0: failed to find interface: No such device`. Changed it to `ens33`.
+- **No rules loaded at first.** The log showed `0 signatures processed` until `suricata-update` ran.
+- **A config test passing did not mean the change was applied.** `wazuh-analysisd -t` passed, but the `<localfile>` block was missing. I now confirm changes with `grep`/`tail` on the file itself.
+- **Default rules missed a plain SYN scan.** I wrote a custom rule (SID 1000001). Rev 1 used `detection_filter` and raised about 1,010 alerts for one scan. Rev 2 uses `threshold:type both` and raised 3.
+- **False positive from my own Windows host** (browser connections to the dashboard on 443). I documented it rather than excluding the host.
+
+Full write-up: [scenarios/01-nmap-scan/incident-report.md](../scenarios/01-nmap-scan/incident-report.md)

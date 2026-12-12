@@ -40,8 +40,8 @@ Windows host (VMware Workstation)
 | Virtual network plan (host-only + NAT) | Done |
 | Ubuntu Server VM built from ISO | Done |
 | Wazuh 4.14 all-in-one install (indexer, manager, dashboard) | Done |
-| Suricata IDS installed and sent to Wazuh | Planned (next) |
-| Scenario 1: Nmap scan detection | Planned |
+| Suricata IDS installed and sent to Wazuh | Done |
+| Scenario 1: Nmap scan detection | Done |
 | Scenario 2: SSH brute force detection | Planned |
 | Scenario 3: Suspicious Windows activity (Sysmon) | Optional |
 | Scenario 4: File integrity monitoring | Planned |

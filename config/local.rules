@@ -1,1 +1,5 @@
-alert tcp any any -> $HOME_NET any (msg:"LAB Possible TCP SYN port scan"; flags:S; detection_filter:track by_src, count 15, seconds 5; classtype:attempted-recon; sid:1000001; rev:1;)
+# Custom Suricata rules for the home SOC lab.
+# Live copy on the server: /var/lib/suricata/rules/local.rules
+# History: rev 1 used detection_filter and raised ~1,010 alerts for one scan.
+#          rev 2 uses threshold:type both and raises one alert per source per 5 s burst.
+alert tcp any any -> $HOME_NET any (msg:"LAB Possible TCP SYN port scan"; flags:S; threshold:type both, track by_src, count 15, seconds 5; classtype:attempted-recon; sid:1000001; rev:2;)
