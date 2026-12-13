@@ -54,7 +54,7 @@ It fires only when a successful SSH login (5715) comes from the **same source IP
 - [Alert summary by rule](evidence/scenario2-alert-summary.txt)
 - [Sample rule 100100 alert (JSON)](evidence/scenario2-rule100100-alert.json)
 - [Hydra output](evidence/scenario2-hydra-output.txt)
-- Screenshot: [FILL IN, e.g. 06-scenario2-dashboard.png]
+- Screenshot: ![Rule 100100 level 12 alerts in Wazuh](../../screenshots/06-scenario2-rule100100.png)
 
 ## 6. Analysis
 - The built-in rules handle the brute force well: 5763 at level 10 is a clear, high-value alert.

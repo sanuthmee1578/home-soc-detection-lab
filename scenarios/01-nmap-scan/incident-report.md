@@ -21,9 +21,9 @@ A host on the lab network (192.168.153.128, Kali) ran a TCP SYN port scan agains
 ## 3. Timeline (UTC)
 | Time | Event |
 | --- | --- |
-| [FILL IN] | First Nmap scan from Kali. Default rules raise no alert in `fast.log` |
+| 21 Nov 2026 | First Nmap scan from Kali. Default rules raise no alert in `fast.log` |
 | 06:32:23.77 to 06:32:23.78 | Rule rev 1 active. The scan triggers about 1,010 alerts within about 10 ms |
-| [FILL IN] | Rule changed to rev 2 (`threshold:type both`), tested with `suricata -T`, Suricata restarted |
+| 21 Nov 2026, ~07:05 | Rule changed to rev 2 (`threshold:type both`), tested with `suricata -T`, Suricata restarted |
 | 07:10:38 | Rev 2 alert: 192.168.153.128 -> 192.168.153.131:8093 |
 | 07:10:56 | Rev 2 alert: 192.168.153.128 -> 192.168.153.131:443 |
 | 07:12:05 | Rev 2 alert: 192.168.153.1 -> 192.168.153.131:443 (Windows host, false positive) |
@@ -37,9 +37,9 @@ alert tcp any any -> $HOME_NET any (msg:"LAB Possible TCP SYN port scan"; flags:
 
 How it works: it counts TCP packets with only the SYN flag set, per source IP. If one source sends 15 or more within 5 seconds, it raises one alert for that window.
 
-In Wazuh the alert appears under `rule.groups:suricata`. [FILL IN: Wazuh rule ID and level shown in the dashboard, for example 86601, and add the screenshot below]
+In Wazuh the same event is raised by rule **86601** at **level 3** (the Wazuh rule that decodes Suricata alerts), shown under `rule.groups:suricata`. The screenshot below shows the custom "LAB Possible TCP SYN port scan" alert in Wazuh.
 
-![Wazuh alert for SID 1000001](../../screenshots/[FILL IN].png)
+![Suricata "LAB Possible TCP SYN port scan" in Wazuh](../../screenshots/08-scenario1-suricata-alert.png)
 
 ## 5. Evidence
 - [Rev 1 fast.log sample](evidence/scenario1-fast-log-sample.log) and [eve.json sample](evidence/scenario1-eve-alert-sample.json)
