@@ -7,7 +7,7 @@
 | Detection source | Wazuh 4.14.10, sshd logs via journald; custom rule SID 100100 |
 | Severity | High (brute force succeeded: a valid login was obtained) |
 | Status | Closed. True positive (lab exercise) |
-| Analyst | [YOUR NAME] |
+| Analyst | Sanuthmee Nisandima |
 
 ## 1. Summary
 An attacker host (192.168.153.128, Kali) ran an SSH password brute force with Hydra against the Wazuh server (192.168.153.131), targeting the account `testuser`, and found the password `weakuser`. Wazuh's built-in rules detected the brute force (rule 5763, level 10) but rated the resulting successful login only level 3, the same as a normal login. A custom correlation rule (SID 100100, level 12) was written to detect a successful login from an IP that had just triggered a brute-force alert. It fired correctly, raising the compromise to high severity.
