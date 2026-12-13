@@ -42,7 +42,7 @@ Windows host (VMware Workstation)
 | Wazuh 4.14 all-in-one install (indexer, manager, dashboard) | Done |
 | Suricata IDS installed and sent to Wazuh | Done |
 | Scenario 1: Nmap scan detection | Done |
-| Scenario 2: SSH brute force detection | Planned |
+| Scenario 2: SSH brute force detection | Done |
 | Scenario 3: Suspicious Windows activity (Sysmon) | Optional |
 | Scenario 4: File integrity monitoring | Planned |
 | Scenario 5: Phishing email analysis | Planned |
