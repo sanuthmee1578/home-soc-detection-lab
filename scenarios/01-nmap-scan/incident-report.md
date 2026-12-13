@@ -7,7 +7,7 @@
 | Detection source | Suricata 8.0.3 (custom rule SID 1000001), forwarded to Wazuh 4.14.10 |
 | Severity | Low (reconnaissance only, no exploitation seen) |
 | Status | Closed. True positive (lab exercise), plus one benign false positive |
-| Analyst | [YOUR NAME] |
+| Analyst | Sanuthmee Nisandima |
 
 ## 1. Summary
 A host on the lab network (192.168.153.128, Kali) ran a TCP SYN port scan against the Wazuh server (192.168.153.131). The default Suricata ruleset raised no alert for a plain SYN scan, so a custom rule (SID 1000001) was written. Rev 1 detected the scan but produced about 1,010 alerts for a single scan. Rev 2 was tuned with a threshold and produced 3 alerts in total, one of which was a false positive from the analyst's own Windows host.
