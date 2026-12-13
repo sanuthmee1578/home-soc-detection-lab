@@ -46,7 +46,7 @@ Windows host (VMware Workstation)
 | Scenario 3: Suspicious Windows activity (Sysmon) | Optional |
 | Scenario 4: File integrity monitoring | Planned |
 | Scenario 5: Phishing email analysis | Planned |
-| Monitoring health check (stop a sensor, detect the gap) | Planned |
+| Monitoring health check (stop a sensor, detect the gap) | Done |
 | Playbooks and shift handover note | Planned |
 
 ## Repository layout
