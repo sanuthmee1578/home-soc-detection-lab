@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-13T07:48:39.225+0000",
+  "rule": {
+    "level": 12,
+    "description": "SSH login succeeded from a source IP that just triggered an SSH brute-force alert (possible compromise)",
+    "id": "100100",
+    "mitre": {
+      "id": [
+        "T1110",
+        "T1078"
+      ],
+      "tactic": [
+        "Credential Access",
+        "Defense Evasion",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ],
+      "technique": [
+        "Brute Force",
+        "Valid Accounts"
+      ]
+    },
+    "frequency": 2,
+    "firedtimes": 3,
+    "mail": true,
+    "groups": [
+      "local",
+      "syslog",
+      "sshd"
+    ]
+  },
+  "agent": {
+    "id": "000",
+    "name": "wazuh-lab"
+  },
+  "manager": {
+    "name": "wazuh-lab"
+  },
+  "id": "1797148119.82872",
+  "full_log": "Dec 13 07:48:39 wazuh-lab sshd-session[8773]: Accepted password for testuser from 192.168.153.128 port 52316 ssh2",
+  "predecoder": {
+    "program_name": "sshd-session",
+    "timestamp": "Dec 13 07:48:39",
+    "hostname": "wazuh-lab"
+  },
+  "decoder": {
+    "parent": "sshd",
+    "name": "sshd"
+  },
+  "data": {
+    "srcip": "192.168.153.128",
+    "srcport": "52316",
+    "dstuser": "testuser"
+  },
+  "location": "journald"
+}

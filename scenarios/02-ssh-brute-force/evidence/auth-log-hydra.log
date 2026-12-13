@@ -1,0 +1,44 @@
+2026-12-12T13:30:51.654811+00:00 wazuh-lab sshd-session[5159]: Disconnected from authenticating user testuser 192.168.153.128 port 53488 [preauth]
+2026-12-12T13:30:52.020079+00:00 wazuh-lab unix_chkpwd[5170]: password check failed for user (testuser)
+2026-12-12T13:30:52.023114+00:00 wazuh-lab sshd-session[5162]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:30:52.029672+00:00 wazuh-lab unix_chkpwd[5172]: password check failed for user (testuser)
+2026-12-12T13:30:52.031643+00:00 wazuh-lab sshd-session[5164]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:30:52.039001+00:00 wazuh-lab unix_chkpwd[5169]: password check failed for user (testuser)
+2026-12-12T13:30:52.039613+00:00 wazuh-lab sshd-session[5161]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:30:52.046433+00:00 wazuh-lab unix_chkpwd[5171]: password check failed for user (testuser)
+2026-12-12T13:30:52.046939+00:00 wazuh-lab sshd-session[5163]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:30:53.862631+00:00 wazuh-lab sshd-session[5161]: Failed password for testuser from 192.168.153.128 port 53496 ssh2
+2026-12-12T13:30:54.034614+00:00 wazuh-lab sshd-session[5164]: Failed password for testuser from 192.168.153.128 port 53516 ssh2
+2026-12-12T13:30:54.098237+00:00 wazuh-lab sshd-session[5162]: Failed password for testuser from 192.168.153.128 port 53498 ssh2
+2026-12-12T13:30:54.492512+00:00 wazuh-lab sshd-session[5163]: Failed password for testuser from 192.168.153.128 port 53514 ssh2
+2026-12-12T13:30:55.000597+00:00 wazuh-lab unix_chkpwd[5173]: password check failed for user (testuser)
+2026-12-12T13:30:55.008619+00:00 wazuh-lab unix_chkpwd[5175]: password check failed for user (testuser)
+2026-12-12T13:30:55.015522+00:00 wazuh-lab unix_chkpwd[5174]: password check failed for user (testuser)
+2026-12-12T13:30:55.022493+00:00 wazuh-lab unix_chkpwd[5176]: password check failed for user (testuser)
+2026-12-12T13:30:56.527681+00:00 wazuh-lab sshd-session[5163]: Failed password for testuser from 192.168.153.128 port 53514 ssh2
+2026-12-12T13:30:56.780027+00:00 wazuh-lab sshd-session[5162]: Failed password for testuser from 192.168.153.128 port 53498 ssh2
+2026-12-12T13:30:56.815614+00:00 wazuh-lab sshd-session[5161]: Failed password for testuser from 192.168.153.128 port 53496 ssh2
+2026-12-12T13:30:57.134089+00:00 wazuh-lab sshd-session[5164]: Failed password for testuser from 192.168.153.128 port 53516 ssh2
+2026-12-12T13:30:58.026648+00:00 wazuh-lab unix_chkpwd[5177]: password check failed for user (testuser)
+2026-12-12T13:30:58.039376+00:00 wazuh-lab unix_chkpwd[5178]: password check failed for user (testuser)
+2026-12-12T13:30:58.051950+00:00 wazuh-lab unix_chkpwd[5179]: password check failed for user (testuser)
+2026-12-12T13:30:58.057901+00:00 wazuh-lab unix_chkpwd[5180]: password check failed for user (testuser)
+2026-12-12T13:31:00.119162+00:00 wazuh-lab sshd-session[5161]: Failed password for testuser from 192.168.153.128 port 53496 ssh2
+2026-12-12T13:31:00.123505+00:00 wazuh-lab sshd-session[5162]: Failed password for testuser from 192.168.153.128 port 53498 ssh2
+2026-12-12T13:31:00.483942+00:00 wazuh-lab sshd-session[5163]: Failed password for testuser from 192.168.153.128 port 53514 ssh2
+2026-12-12T13:31:00.486340+00:00 wazuh-lab sshd-session[5164]: Failed password for testuser from 192.168.153.128 port 53516 ssh2
+2026-12-12T13:31:01.036561+00:00 wazuh-lab sshd-session[5161]: Connection closed by authenticating user testuser 192.168.153.128 port 53496 [preauth]
+2026-12-12T13:31:01.038546+00:00 wazuh-lab sshd-session[5161]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:31:01.038804+00:00 wazuh-lab sshd-session[5164]: Connection closed by authenticating user testuser 192.168.153.128 port 53516 [preauth]
+2026-12-12T13:31:01.039555+00:00 wazuh-lab sshd-session[5164]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:31:01.052003+00:00 wazuh-lab unix_chkpwd[5181]: password check failed for user (testuser)
+2026-12-12T13:31:01.074777+00:00 wazuh-lab sshd-session[5163]: Accepted password for testuser from 192.168.153.128 port 53514 ssh2
+2026-12-12T13:31:01.080935+00:00 wazuh-lab sshd-session[5163]: pam_unix(sshd:session): session opened for user testuser(uid=1001) by testuser(uid=0)
+2026-12-12T13:31:01.111679+00:00 wazuh-lab systemd-logind[1586]: New session '5' of user 'testuser' with class 'user' and type 'tty'.
+2026-12-12T13:31:01.209082+00:00 wazuh-lab (systemd): pam_unix(systemd-user:session): session opened for user testuser(uid=1001) by testuser(uid=0)
+2026-12-12T13:31:01.210611+00:00 wazuh-lab systemd-logind[1586]: New session '6' of user 'testuser' with class 'manager' and type 'unspecified'.
+2026-12-12T13:31:02.073452+00:00 wazuh-lab sshd-session[5163]: pam_unix(sshd:session): session closed for user testuser
+2026-12-12T13:31:02.589098+00:00 wazuh-lab sshd-session[5162]: Failed password for testuser from 192.168.153.128 port 53498 ssh2
+2026-12-12T13:31:04.040962+00:00 wazuh-lab sshd-session[5162]: Connection closed by authenticating user testuser 192.168.153.128 port 53498 [preauth]
+2026-12-12T13:31:04.042005+00:00 wazuh-lab sshd-session[5162]: PAM 3 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.153.128  user=testuser
+2026-12-12T13:31:12.295360+00:00 wazuh-lab (sd-pam): pam_unix(systemd-user:session): session closed for user testuser

@@ -1,0 +1,5 @@
+      3 {"rule":"100100","level":12,"desc":"SSH login succeeded from a source IP that just triggered an SSH brute-force alert (possible compromise)"}
+      6 {"rule":"2502","level":10,"desc":"syslog: User missed the password more than one time"}
+      8 {"rule":"5503","level":5,"desc":"PAM: User login failed."}
+     24 {"rule":"5760","level":5,"desc":"sshd: authentication failed."}
+      2 {"rule":"5763","level":10,"desc":"sshd: brute force trying to get access to the system. Authentication failed."}

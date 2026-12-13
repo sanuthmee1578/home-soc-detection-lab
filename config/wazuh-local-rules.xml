@@ -1,0 +1,17 @@
+<!-- Custom Wazuh rules for the home SOC lab.
+     Live copy on the server: /var/ossec/etc/rules/local_rules.xml
+     Rule 100100 detects a successful SSH login from a source IP that
+     triggered the brute-force rule (5763) within the last 5 minutes:
+     the "brute force, then success" pattern that means possible compromise. -->
+<group name="local,syslog,sshd,">
+  <rule id="100100" level="12" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>5763</if_matched_sid>
+    <same_srcip />
+    <description>SSH login succeeded from a source IP that just triggered an SSH brute-force alert (possible compromise)</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>
