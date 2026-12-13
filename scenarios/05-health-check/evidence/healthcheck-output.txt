@@ -1,0 +1,42 @@
+# Scenario 5 evidence, captured 2026-12-13 (all times UTC).
+
+## Part B: deliberate Suricata sensor outage
+
+# Before: sensor up, baseline alert count
+$ sudo systemctl is-active suricata
+active
+$ sudo grep -c '1000001' /var/log/suricata/fast.log
+1
+
+# Stop the sensor (simulate failure)
+$ sudo systemctl stop suricata
+$ sudo systemctl is-active suricata
+inactive
+
+# Attack during the outage (from Kali 192.168.153.128)
+$ sudo nmap -sS 192.168.153.131
+PORT    STATE SERVICE
+22/tcp  open  ssh
+443/tcp open  https
+
+# After the scan: alert count UNCHANGED -> the attack was invisible
+$ sudo grep -c '1000001' /var/log/suricata/fast.log
+1
+
+## Health checks
+
+# Immediately after stopping (eve.json still recent):
+ALERT: Suricata is DOWN            # service check caught it at once
+Suricata feed: OK                  # freshness check not yet triggered (within 5-min window)
+
+# Re-run ~5 minutes later:
+ALERT: Suricata is DOWN
+ALERT: no Suricata events in last 5 min   # freshness check now fires
+
+## Recovery
+$ sudo systemctl start suricata
+$ sudo systemctl is-active suricata
+active
+# Re-run the same Nmap scan from Kali, then:
+$ sudo grep -c '1000001' /var/log/suricata/fast.log
+2                                  # count increased -> detection restored

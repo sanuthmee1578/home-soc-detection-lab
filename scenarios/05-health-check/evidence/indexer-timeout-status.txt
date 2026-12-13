@@ -1,0 +1,34 @@
+# Captured 2026-12-12. wazuh-indexer failed to start (timeout, not memory).
+
+$ sudo systemctl is-active wazuh-indexer wazuh-manager wazuh-dashboard filebeat
+failed
+active
+active
+active
+
+$ sudo systemctl status wazuh-indexer --no-pager -l
+× wazuh-indexer.service - wazuh-indexer
+     Active: failed (Result: timeout) since Sat 2026-12-12 12:57:56 UTC
+    Process: 1731 ExecStart=... (code=exited, status=143)
+   Main PID: 1731 (code=exited, status=143)
+   Mem peak: 1.2G
+...
+Dec 12 12:57:55 wazuh-lab systemd[1]: wazuh-indexer.service: start operation timed out. Terminating.
+Dec 12 12:57:56 wazuh-lab systemd[1]: wazuh-indexer.service: Failed with result 'timeout'.
+
+# Diagnosis: Mem peak 1.2G rules out OOM. status=143 = SIGTERM. systemd's default
+# start timeout (~180s) elapsed while OpenSearch was still initialising, so systemd
+# killed it. Root cause: slow startup just after VM boot, not a crash.
+
+# Fix / recovery:
+$ sudo systemctl start wazuh-indexer
+$ sudo systemctl is-active wazuh-indexer wazuh-manager wazuh-dashboard filebeat
+active
+active
+active
+active
+# Dashboard reachable again after ~1 min.
+
+# Impact while down: the dashboard showed "Wazuh dashboard server is not ready yet".
+# The manager kept writing alerts to /var/ossec/logs/alerts/alerts.log the whole time,
+# so detection continued, but no analyst could SEE alerts in the dashboard = a visibility gap.
